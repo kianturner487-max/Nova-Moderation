@@ -1,5 +1,4 @@
 
-<!
 <!doctype html>
 <html lang="en">
 <head>
@@ -231,23 +230,27 @@ setTimeout(()=>button.textContent="Save preview settings",1600);
 });
 });
 
-document.getElementById("connect").addEventListener("click",()=>{
+const connectButton=document.getElementById("connect");
+const serverSelect=document.getElementById("serverSelect");
+const botStatus=document.getElementById("botStatus");
+const discordUser=document.getElementById("discordUser");
+
+connectButton.addEventListener("click",()=>{
 window.location.href=API+"/auth/login";
 });
 
 function showDiscordAccount(user){
 const name=user?.global_name||user?.username||"Connected";
-document.getElementById("botStatus").value="Discord connected";
-document.getElementById("discordUser").value=name;
-document.getElementById("connect").textContent="Connected ✓";
+botStatus.value="Discord connected";
+discordUser.value=name;
+connectButton.textContent="Connected ✓";
 }
 
 function showGuilds(guilds){
-const select=document.getElementById("serverSelect");
-select.innerHTML='<option value="">Select a server</option>';
+serverSelect.innerHTML='<option value="">Select a server</option>';
 
 if(!Array.isArray(guilds)||guilds.length===0){
-select.innerHTML='<option value="">No servers returned</option>';
+serverSelect.innerHTML='<option value="">No servers returned</option>';
 return;
 }
 
@@ -255,47 +258,64 @@ guilds.forEach(guild=>{
 const option=document.createElement("option");
 option.value=guild.id;
 option.textContent=guild.name;
-select.appendChild(option);
+serverSelect.appendChild(option);
 });
 
 const saved=sessionStorage.getItem("nova_selected_guild");
-if(saved&&guilds.some(g=>g.id===saved))select.value=saved;
+if(saved&&guilds.some(g=>g.id===saved)){
+serverSelect.value=saved;
+}
 }
 
-document.getElementById("serverSelect").addEventListener("change",event=>{
-if(event.target.value){
-sessionStorage.setItem("nova_selected_guild",event.target.value);
+serverSelect.addEventListener("change",()=>{
+if(serverSelect.value){
+sessionStorage.setItem("nova_selected_guild",serverSelect.value);
 }
 });
 
+function clearLoginCode(){
+window.history.replaceState({},document.title,DASHBOARD);
+}
+
 async function finishDiscordLogin(){
 const params=new URLSearchParams(window.location.search);
-const code=params.get("login");
-if(!code)return;
+const handoffCode=params.get("login");
+
+if(!handoffCode)return;
 
 try{
 const response=await fetch(API+"/auth/exchange",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
-body:JSON.stringify({code})
+body:JSON.stringify({code:handoffCode})
 });
-if(!response.ok)throw new Error("Login exchange failed");
+
+if(!response.ok){
+const errorData=await response.json().catch(()=>({}));
+throw new Error(errorData.error||"Login exchange failed ("+response.status+")");
+}
 
 const data=await response.json();
-if(!data.token)throw new Error("No session token returned");
+const token=data.session_token;
 
-sessionStorage.setItem("nova_token",data.token);
+if(!token){
+throw new Error("The backend did not return a session token.");
+}
+
+sessionStorage.setItem("nova_token",token);
 sessionStorage.setItem("nova_user",JSON.stringify(data.user||{}));
 sessionStorage.setItem("nova_guilds",JSON.stringify(data.guilds||[]));
 
 showDiscordAccount(data.user||{});
 showGuilds(data.guilds||[]);
+clearLoginCode();
 
-window.history.replaceState({},document.title,DASHBOARD);
 alert("Discord connected successfully!");
+
 }catch(error){
 console.error("Discord login error:",error);
-alert("Discord connection failed. Please try again.");
+clearLoginCode();
+alert("Discord connection failed: "+error.message);
 }
 }
 
@@ -305,35 +325,46 @@ if(!token)return;
 
 try{
 const response=await fetch(API+"/api/me",{
-headers:{"Authorization":"Bearer "+token}
+method:"GET",
+headers:{
+"Authorization":"Bearer "+token
+}
 });
+
 if(!response.ok){
 console.error("Session check failed:",response.status);
 return;
 }
 
 const data=await response.json();
+
+if(data.logged_in){
 showDiscordAccount(data.user||{});
 
 if(Array.isArray(data.guilds)){
 sessionStorage.setItem("nova_guilds",JSON.stringify(data.guilds));
 showGuilds(data.guilds);
-}else{
-const savedGuilds=JSON.parse(sessionStorage.getItem("nova_guilds")||"[]");
-showGuilds(savedGuilds);
+}
 }
 }catch(error){
 console.error("Could not check Discord session:",error);
 }
 }
 
+try{
 const cachedUser=JSON.parse(sessionStorage.getItem("nova_user")||"null");
 const cachedGuilds=JSON.parse(sessionStorage.getItem("nova_guilds")||"[]");
+
 if(cachedUser)showDiscordAccount(cachedUser);
 showGuilds(cachedGuilds);
+}catch(error){
+console.error("Could not load saved Discord details:",error);
+}
 
-finishDiscordLogin();
-checkDiscordLogin();
+(async()=>{
+await finishDiscordLogin();
+await checkDiscordLogin();
+})();
 </script>
 </body>
 </html>
