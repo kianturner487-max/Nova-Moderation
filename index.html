@@ -1,4 +1,4 @@
-<!```html
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nova Moderation — Dashboard</title>
 <style>
-:root{--bg:#090914;--panel:#121225;--panel2:#191932;--line:#292947;--text:#f4f2ff;--muted:#a4a2bf;--purple:#8b5cf6;--pink:#c084fc;--green:#42d392}
+:root{--bg:#090914;--panel:#121225;--line:#292947;--text:#f4f2ff;--muted:#a4a2bf;--purple:#8b5cf6;--pink:#c084fc;--green:#42d392}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at 80% 0%,#24134b 0,transparent 32%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial}
 button,input,select,textarea{font:inherit}
 .shell{display:flex;min-height:100vh}
-.side{width:250px;padding:26px 18px;background:#0d0d1b;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0}
+.side{width:250px;padding:26px 18px;background:#0d0d1b;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0;z-index:5}
 .brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;margin:0 0 36px}
-.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--purple),#5425b9);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 25px #8b5cf644}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--purple),#5425b9);display:grid;place-items:center;font-size:22px}
 .navlabel{font-size:11px;color:#777593;text-transform:uppercase;letter-spacing:1.5px;margin:22px 10px 9px}
 .nav button{width:100%;text-align:left;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:10px;margin:3px 0;cursor:pointer}
 .nav button.active,.nav button:hover{background:#21183b;color:white}
@@ -32,7 +32,7 @@ p{color:var(--muted);line-height:1.55;margin:0}
 .icon{font-size:20px}
 .section{margin-top:25px}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
-h2{font-size:18px;margin:0}
+h2{font-size:18px;margin:0 0 8px}
 .modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .module{display:flex;align-items:flex-start;gap:14px}
 .module .symbol{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#2a1c4c;display:grid;place-items:center;font-size:20px}
@@ -54,7 +54,7 @@ h2{font-size:18px;margin:0}
 .field textarea{min-height:90px;resize:vertical}
 .btn{border:0;background:linear-gradient(135deg,var(--purple),#6d38cf);color:white;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}
 .btn:disabled{opacity:.6;cursor:not-allowed}
-.notice{margin-top:14px;padding:12px;border:1px solid #59428c;background:#21183b;border-radius:10px;color:#d9caff;font-size:13px}
+.notice{margin-top:14px;padding:12px;border:1px solid #59428c;background:#21183b;border-radius:10px;color:#d9caff;font-size:13px;overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:13px}
 @media(max-width:900px){
 .side{width:76px;padding:20px 10px}
@@ -62,7 +62,6 @@ h2{font-size:18px;margin:0}
 .brand .word,.navlabel,.nav button .word,.profile{display:none}
 .nav button{text-align:center;padding:13px 5px}
 .nav button span{width:auto}
-.side .logo{flex:0 0 40px}
 main{margin-left:76px;width:calc(100% - 76px)}
 .grid{grid-template-columns:repeat(2,1fr)}
 }
@@ -74,6 +73,7 @@ main{padding:24px 14px}
 .card{padding:14px}
 .stat{font-size:23px}
 h1{font-size:25px}
+.server{max-width:100%;width:100%}
 }
 </style>
 </head>
@@ -94,7 +94,6 @@ h1{font-size:25px}
 <nav class="nav"><button data-page="settings"><span>⚙</span><b class="word">Settings</b></button></nav>
 <div class="profile">NOVA MODERATION<br>Dashboard · Discord connection</div>
 </aside>
-
 <main>
 <div class="top">
 <div>
@@ -102,18 +101,15 @@ h1{font-size:25px}
 <h1 id="heading">Dashboard overview</h1>
 <p id="subheading">Your server protection, all in one place.</p>
 </div>
-<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-<select class="server" id="serverSelect" aria-label="Select Discord server">
-<option value="">Select a server</option>
-</select>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:min(100%,500px)">
+<select class="server" id="serverSelect" aria-label="Select Discord server"><option value="">Select a server</option></select>
 <button class="server" id="connect">Connect Discord ↗</button>
 </div>
 </div>
-
 <section class="content active" id="overview">
 <div class="grid">
 <div class="card"><div class="icon">👥</div><div class="stat">—</div><div class="statlabel">Server members</div></div>
-<div class="card"><div class="icon">🛡️</div><div class="stat">Active</div><div class="statlabel">Protection status · preview</div></div>
+<div class="card"><div class="icon">🛡️</div><div class="stat">Active</div><div class="statlabel">Protection status</div></div>
 <div class="card"><div class="icon">⚠️</div><div class="stat">—</div><div class="statlabel">Actions today</div></div>
 <div class="card"><div class="icon">🎫</div><div class="stat">—</div><div class="statlabel">Open tickets</div></div>
 </div>
@@ -127,127 +123,196 @@ h1{font-size:25px}
 </div>
 </div>
 <div class="section card">
-<div class="sectionhead"><h2>Recent activity</h2><span class="muted">Sample events</span></div>
+<div class="sectionhead"><h2>Recent activity</h2><span class="muted">Dashboard events</span></div>
 <div class="activity"><i class="dot"></i><span><strong>Nova is ready</strong> — dashboard loaded</span></div>
 <div class="activity"><i class="dot"></i><span><strong>Protection centre</strong> — configure modules from the sidebar</span></div>
-<div class="notice">Dashboard controls are currently previews. They do not change your live Discord server yet.</div>
+<div class="notice">Some modules are preview controls. Live moderation is available in the Moderation section.</div>
 </div>
 </section>
-
 <section class="content settings" id="moderation">
 <div class="card">
-<h2>Live moderation</h2>
-<p>Ban, kick or timeout members directly from your Discord server.</p>
-
-<div class="field">
-<label>Moderation action</label>
-<select id="modAction">
-<option value="ban">Ban member</option>
-<option value="kick">Kick member</option>
-<option value="timeout">Timeout member</option>
-</select>
-</div>
-
-<div class="field">
-<label>Member Discord ID</label>
-<input id="modUserId" placeholder="Enter the member's Discord ID">
-</div>
-
-<div class="field">
-<label>Reason</label>
-<input id="modReason" placeholder="Enter a reason for this action">
-</div>
-
-<div class="field" id="timeoutField">
-<label>Timeout duration (minutes)</label>
-<input id="modDuration" type="number" value="10" min="1" max="40320">
-</div>
-
+<h2>Live moderation</h2><p>Ban, kick or timeout members directly from your Discord server.</p>
+<div class="field"><label for="modAction">Moderation action</label><select id="modAction"><option value="ban">Ban member</option><option value="kick">Kick member</option><option value="timeout">Timeout member</option></select></div>
+<div class="field"><label for="modUserId">Member Discord ID</label><input id="modUserId" inputmode="numeric" placeholder="Enter the member's Discord ID"></div>
+<div class="field"><label for="modReason">Reason</label><input id="modReason" placeholder="Enter a reason for this action"></div>
+<div class="field" id="timeoutField"><label for="modDuration">Timeout duration (minutes)</label><input id="modDuration" type="number" value="10" min="1" max="40320"></div>
 <button class="btn" id="moderationSubmit">Perform moderation action</button>
-<div class="notice" id="moderationStatus">Select a server above and enter a member's Discord ID.</div>
+<div class="notice" id="moderationStatus">Connect Discord and select a server to begin.</div>
 </div>
 </section>
-
 <section class="content settings" id="automod">
-<div class="card">
-<h2>AutoMod protection</h2><p>Configure automated server protection.</p>
+<div class="card"><h2>AutoMod protection</h2><p>Configure automated server protection.</p>
 <div class="field"><label>Anti-swear</label><select><option>Enabled</option><option>Disabled</option></select></div>
 <div class="field"><label>Anti-spam message limit</label><input type="number" value="5"></div>
 <div class="field"><label>Spam time window (seconds)</label><input type="number" value="5"></div>
 <div class="field"><label>Anti-raid join threshold</label><input type="number" value="2"></div>
-<button class="btn save">Save preview settings</button>
-<div class="notice">Preview only — live settings require bot connection.</div>
+<button class="btn save">Save preview settings</button><div class="notice">Preview only — live settings are not changed here.</div>
 </div>
 </section>
-
 <section class="content settings" id="welcome">
-<div class="card">
-<h2>Welcome messages</h2><p>Set the message new members will see.</p>
+<div class="card"><h2>Welcome messages</h2><p>Set the message new members will see.</p>
 <div class="field"><label>Welcome channel</label><input placeholder="#welcome"></div>
 <div class="field"><label>Welcome message</label><textarea>Welcome {user} to {server}! We're glad you're here.</textarea></div>
 <div class="field"><label>Goodbye channel</label><input placeholder="#member-logs"></div>
-<button class="btn save">Save preview settings</button>
-<div class="notice">Preview only — live settings require bot connection.</div>
+<button class="btn save">Save preview settings</button><div class="notice">Preview only — live settings are not changed here.</div>
 </div>
 </section>
-
 <section class="content settings" id="tickets">
-<div class="card">
-<h2>Ticket system</h2><p>Plan your support ticket setup.</p>
+<div class="card"><h2>Ticket system</h2><p>Plan your support ticket setup.</p>
 <div class="field"><label>Ticket category</label><input placeholder="Support Tickets"></div>
-<div class="field"><label>Staff role</label><input placeholder="Staff (ping)"></div>
+<div class="field"><label>Staff role</label><input placeholder="Staff role"></div>
 <div class="field"><label>Panel message</label><textarea>Need help? Open a ticket and our team will assist you.</textarea></div>
-<button class="btn save">Save preview settings</button>
-<div class="notice">Preview only — live settings require bot connection.</div>
+<button class="btn save">Save preview settings</button><div class="notice">Preview only — live settings are not changed here.</div>
 </div>
 </section>
-
 <section class="content settings" id="levels">
-<div class="card">
-<h2>Levels & XP</h2><p>Configure community activity rewards.</p>
+<div class="card"><h2>Levels & XP</h2><p>Configure community activity rewards.</p>
 <div class="field"><label>XP per message (minimum)</label><input type="number" value="5"></div>
 <div class="field"><label>XP per message (maximum)</label><input type="number" value="15"></div>
 <div class="field"><label>Cooldown (seconds)</label><input type="number" value="60"></div>
-<button class="btn save">Save preview settings</button>
-<div class="notice">Preview only — live settings require bot connection.</div>
+<button class="btn save">Save preview settings</button><div class="notice">Preview only — live settings are not changed here.</div>
 </div>
 </section>
-
 <section class="content settings" id="settings">
-<div class="card">
-<h2>Dashboard settings</h2><p>Nova website and connection information.</p>
+<div class="card"><h2>Dashboard settings</h2><p>Nova website and connection information.</p>
 <div class="field"><label>Bot status</label><input id="botStatus" value="Not connected" disabled></div>
 <div class="field"><label>Discord account</label><input id="discordUser" placeholder="Not connected" disabled></div>
-<div class="notice">Never enter your Discord bot token on this page. The dashboard uses secure Discord OAuth through your backend.</div>
+<div class="notice" id="connectionStatus">Connect your Discord account to load your servers.</div>
+<div class="notice">Never enter your Discord bot token on this page. The dashboard uses Discord OAuth through your backend.</div>
 </div>
 </section>
 </main>
 </div>
-
 <script>
+"use strict";
 const API="https://whinny-ferment-subsonic.ngrok-free.dev";
 const DASHBOARD="https://kianturner487-max.github.io/Nova-Moderation/";
-
 const titles={
 overview:["Dashboard overview","Your server protection, all in one place."],
-moderation:["Moderation","Manage staff tools and moderation defaults."],
+moderation:["Moderation","Manage moderation actions for your server."],
 automod:["AutoMod protection","Configure automated server protection."],
 welcome:["Welcome & goodbye","Set up member greeting messages."],
 tickets:["Ticket system","Organise member support."],
 levels:["Levels & XP","Reward your community for being active."],
 settings:["Settings","Manage your Nova dashboard connection."]
 };
-
-document.querySelectorAll("[data-page]").forEach(button=>{
-button.addEventListener("click",()=>{
-document.querySelectorAll("[data-page]").forEach(item=>item.classList.toggle("active",item===button));
-document.querySelectorAll(".content").forEach(section=>section.classList.toggle("active",section.id===button.dataset.page));
-document.getElementById("heading").textContent=titles[button.dataset.page][0];
-document.getElementById("subheading").textContent=titles[button.dataset.page][1];
-});
-});
-
-document.querySelectorAll(".save").forEach(button=>{
-button.addEventListener("click",()=>{
+let sessionToken=sessionStorage.getItem("nova_token")||"";
+let guilds=[];
+const byId=id=>document.getElementById(id);
+function setStatus(message){byId("connectionStatus").textContent=message;}
+function setModerationStatus(message){byId("moderationStatus").textContent=message;}
+function showPage(page){
+if(!titles[page])return;
+document.querySelectorAll("[data-page]").forEach(button=>button.classList.toggle("active",button.dataset.page===page));
+document.querySelectorAll(".content").forEach(section=>section.classList.toggle("active",section.id===page));
+byId("heading").textContent=titles[page][0];
+byId("subheading").textContent=titles[page][1];
+}
+document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.page)));
+document.querySelectorAll(".save").forEach(button=>button.addEventListener("click",()=>{
+const original=button.textContent;
 button.textContent="Preview saved";
-setTimeout(()=>button.textContent="Save
+setTimeout(()=>button.textContent=original,1800);
+}));
+function renderGuilds(list){
+guilds=Array.isArray(list)?list:[];
+const select=byId("serverSelect");
+select.innerHTML='<option value="">Select a server</option>';
+guilds.forEach(guild=>{
+const option=document.createElement("option");
+option.value=guild.id;
+option.textContent=guild.name;
+select.appendChild(option);
+});
+const previous=sessionStorage.getItem("nova_guild");
+if(previous&&guilds.some(g=>g.id===previous))select.value=previous;
+else if(guilds.length===1){select.value=guilds[0].id;sessionStorage.setItem("nova_guild",guilds[0].id);}
+}
+function showConnected(user,list){
+byId("connect").textContent="Discord connected ✓";
+byId("botStatus").value="Connected";
+byId("discordUser").value=user?(user.username||"Connected"):"Connected";
+setStatus("Connected to Discord. Choose a server from the list.");
+renderGuilds(list);
+}
+function disconnect(message){
+sessionToken="";
+sessionStorage.removeItem("nova_token");
+sessionStorage.removeItem("nova_user");
+sessionStorage.removeItem("nova_guild");
+byId("connect").textContent="Connect Discord ↗";
+byId("botStatus").value="Not connected";
+byId("discordUser").value="";
+renderGuilds([]);
+setStatus(message||"Not connected. Press Connect Discord to log in.");
+}
+async function exchangeLoginCode(){
+const params=new URLSearchParams(window.location.search);
+const handoffCode=params.get("login");
+if(!handoffCode)return false;
+setStatus("Finishing Discord login...");
+try{
+const response=await fetch(API+"/auth/exchange",{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({code:handoffCode})
+});
+const data=await response.json();
+if(!response.ok||!data.success||!data.session_token)throw new Error(data.error||"Discord login could not be completed.");
+sessionToken=data.session_token;
+sessionStorage.setItem("nova_token",sessionToken);
+sessionStorage.setItem("nova_user",JSON.stringify(data.user||{}));
+showConnected(data.user,data.guilds);
+window.history.replaceState({},document.title,DASHBOARD);
+return true;
+}catch(error){setStatus("Login error: "+error.message);return false;}
+}
+async function checkSession(){
+if(!sessionToken){disconnect();return;}
+try{
+const response=await fetch(API+"/api/me",{headers:{"Authorization":"Bearer "+sessionToken}});
+const data=await response.json();
+if(!response.ok||data.success===false)throw new Error(data.error||"Your session has expired.");
+const user=data.user||JSON.parse(sessionStorage.getItem("nova_user")||"null");
+showConnected(user,data.guilds||guilds);
+}catch(error){disconnect("Could not verify your Discord session. Please connect again.");}
+}
+byId("connect").addEventListener("click",()=>{window.location.href=API+"/auth/login";});
+byId("serverSelect").addEventListener("change",event=>sessionStorage.setItem("nova_guild",event.target.value));
+byId("modAction").addEventListener("change",()=>{
+byId("timeoutField").style.display=byId("modAction").value==="timeout"?"block":"none";
+});
+byId("moderationSubmit").addEventListener("click",async()=>{
+const action=byId("modAction").value;
+const userId=byId("modUserId").value.trim();
+const reason=byId("modReason").value.trim()||"No reason provided";
+const guildId=byId("serverSelect").value;
+const duration=Number(byId("modDuration").value);
+if(!sessionToken){setModerationStatus("Connect your Discord account first.");return;}
+if(!guildId){setModerationStatus("Please select a Discord server first.");return;}
+if(!/^\d{17,20}$/.test(userId)){setModerationStatus("Enter a valid Discord member ID (17–20 digits).");return;}
+if(action==="timeout"&&(!Number.isInteger(duration)||duration<1||duration>40320)){setModerationStatus("Timeout must be between 1 and 40320 minutes.");return;}
+const button=byId("moderationSubmit");
+button.disabled=true;
+button.textContent="Processing...";
+setModerationStatus("Sending moderation request...");
+try{
+const response=await fetch(API+"/api/moderation/action",{
+method:"POST",
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+sessionToken},
+body:JSON.stringify({action:action,guild_id:guildId,user_id:userId,reason:reason,duration:action==="timeout"?duration*60:0})
+});
+const data=await response.json();
+if(!response.ok||data.success===false)throw new Error(data.error||"The moderation action failed.");
+setModerationStatus(data.message||"Moderation action completed successfully.");
+byId("modUserId").value="";
+}catch(error){setModerationStatus("Error: "+error.message);}
+finally{button.disabled=false;button.textContent="Perform moderation action";}
+});
+async function startDashboard(){
+const completedLogin=await exchangeLoginCode();
+if(!completedLogin)await checkSession();
+}
+startDashboard();
+</script>
+</body>
+</html>
